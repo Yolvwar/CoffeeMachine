@@ -4,6 +4,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.formation.coffeemachine2.dto.CoffeeCreateDto;
 import org.formation.coffeemachine2.dto.CoffeeDto;
+import org.formation.coffeemachine2.dto.CoffeeUpdateDto;
 import org.formation.coffeemachine2.entity.Coffee;
 import org.formation.coffeemachine2.mapper.CoffeeMapper;
 import org.formation.coffeemachine2.repository.CoffeeRepository;
@@ -45,6 +46,14 @@ public class CoffeeServiceImpl implements CoffeeService{
         Coffee entity = mapper.toEntity(dto);
         Coffee saved = repository.save(entity);
         return  mapper.toDto(saved);
+    }
+
+    @Override
+    public Optional<CoffeeDto> update(Long id, CoffeeUpdateDto dto){
+        return repository.findById(id).map(existing -> {
+            mapper.updateEntity(existing, dto);
+            return mapper.toDto(existing);
+        });
     }
 
 }
